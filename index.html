@@ -104,12 +104,14 @@ p{text-wrap:pretty}
 
 .aberta .linha,.aberta .alto{color:var(--verde-profundo)}.aberta .baixo{color:var(--creme)}
 .aberta .l1{--x:58;--y:588;--t:221}
+.aberta .palco{background:linear-gradient(#dcd5bf 65.1%,#7d9783 65.1%)}  /* céu e mar enquanto a foto não chega: a frase já se lê */
 .aberta .alto{--t:30;top:calc(352*var(--u))}
 .aberta .baixo{--t:26;bottom:calc(44*var(--u))}
 @media(max-width:700px){
   .cena{height:177.78vw}.cena.aberta{height:min(100svh,177.78vw)}
   .palco{--base:1080;aspect-ratio:9/16}
   .miudo.esq{left:calc(62*var(--u))}.miudo.dir{right:calc(62*var(--u))}
+  .aberta .palco{background:linear-gradient(#dcd5bf 67.1%,#7d9783 67.1%)}
   .aberta .l1{--x:56;--y:1110;--t:277}.aberta .l2{--x:56;--y:1335;--t:277}
   .aberta .alto{--t:46;top:calc(760*var(--u))}.aberta .baixo{--t:46;bottom:calc(64*var(--u))}
 }
