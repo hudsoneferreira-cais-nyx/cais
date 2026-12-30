@@ -1,51 +1,66 @@
-# cais estúdio — site institucional
+# cais — site institucional
 
-Site one-page estático da **cais estúdio**, produtora de produção audiovisual em Volta Redonda / RJ.
-Marca comercial: **cais**. Autoridade criativa: **Ferreira** (Hudson Ferreira, fundador).
+Site one-page estático da **cais**, produtora audiovisual em Volta Redonda / RJ.
+O nome é sempre `cais`, em caixa baixa, sem "estúdio". Autoridade criativa: **Ferreira** (Hudson Ferreira, fundador).
+
+No ar em https://www.cais.tv.br, pela Vercel (time `cais17`, projeto `cais-site`). O que entra na `main` vai para o ar sozinho.
 
 ## Stack
 - HTML + CSS + JavaScript puro (vanilla). **Sem framework, sem build, sem dependências.**
-- É um único `index.html` com o CSS no `<head>` e um `<script>` pequeno no fim do `<body>`.
-- Fontes e imagens são arquivos locais em `assets/`.
-- Para ver localmente: abrir `index.html` no navegador, ou rodar um servidor estático
-  (`python3 -m http.server` e abrir http://localhost:8000).
+- É um único `index.html` com o CSS no `<head>` e um `<script>` no fim do `<body>`.
+- Para ver localmente: `python3 -m http.server` e abrir http://localhost:8000. Abrir o arquivo direto
+  no navegador também funciona, mas o mar da abertura fica parado.
+- `.vercelignore` tira do ar os arquivos de uso interno.
+
+## Identidade (dez/2026)
+A fonte única é o sistema de design da cais: https://claude.ai/artifact/4gq2BhSC3L8ETKyE2BwWeZ
+- Cores: verde noite `#021D18`, verde profundo `#003A32`, creme `#ECE4D2`. Ouro `#FFAD00` e mar `#005CEB`
+  só no contorno de foco. Tokens no `:root` do CSS. O creme é o branco da marca: não usar `#FFFFFF`.
+- Tipografia: **GC Cultivo** nas frases (Light, com Bold no que pesa) e **GC Fentura** em todo o resto.
+  O arquivo original da GC Cultivo não desenha o til: os `.woff2` daqui já têm o til corrigido.
+- A ideia: a foto manda e a frase entra na cena. Letra grande de margem a margem e texto miúdo sublinhado.
+- Cantos retos, sem degradê sobre foto, sem símbolo de enfeite.
+- Fotos com o mesmo tratamento (`filme` nas escuras, `duas tintas` nas claras). Foto real, própria ou de banco.
+  Marca e texto de terceiros são apagados.
+- Textos sem travessão, exclamação ou emoji.
+- Produto = **somente produção audiovisual**. NÃO mencionar campanhas pontuais nem identidade
+  visual/design como serviço.
+
+## Seções (ordem)
+Abertura (o símbolo se abre, a frase passa atrás do homem, o mar se move) → Sobre e serviços →
+Trabalhos → Reel → A travessia → Direção, não apenas execução → Direção criativa → Contato → Rodapé.
+
+**A sanfona dos trabalhos não muda.** Mesmos filmes, mesma ordem, mesmo ciclo de 2,4 s e mesma animação do
+site anterior (decisão do Hudson em 23/12/2026). Só a letra e as cores mudaram.
 
 ## Estrutura
 ```
 index.html              # página inteira (HTML + CSS + JS)
-assets/fonts/           # Grytle.woff (títulos), Gcgatuzo-*.woff (corpo)
-                        # + originais .otf/.ttf (para gerar woff2, ver "Otimizações")
-assets/img/             # lockup-cream.png (logo) e symbol-cream.png (favicon)
+assets/fonts/           # GCCultivo-*.woff2 e GCFentura-*.woff2
+assets/img/abertura*    # foto da abertura, recorte do homem (-frente) e máscara do mar (-mar); -cel é o celular
+assets/img/set*         # cena "direção, não apenas execução."
+assets/img/case-1..7    # capas da sanfona
+assets/img/hudson.webp  # retrato recortado
+assets/img/grao-*.png   # grão das fotos
+assets/img/compartilhar.jpg  # imagem que aparece quando alguém manda o link
+assets/img/favicon.*    # ícone da aba
+assets/video/cais_30s_web.mp4  # reel sem som
 ```
+Sobraram da identidade anterior e a página não usa mais: `Gcgatuzo*`, `Grityle_Black.otf`, `Grytle.woff`,
+`logo_site.png`, `logo_rodape.png`, `hudson-ferreira.jpg` e `cais_30s.mov`.
 
-## Identidade (NÃO alterar sem pedido explícito)
-- Cores: fundo `#0C1A15`, verde-marca `#183830`, creme `#E8E0D0`. Tokens no `:root` do CSS.
-- Tipografia: **Grytle** (display/títulos, só peso Black) e **Gcgatuzo** (corpo: 400/500/700).
-- Símbolo da marca = setas convergentes (conceito de "travessia"). É o motivo gráfico do site.
-- Produto = **somente produção audiovisual**. NÃO mencionar campanhas pontuais nem identidade
-  visual/design como serviço.
+## Ao mexer
+- Cada linha grande tem `--k` (corpo em % da largura) e `--e` (recuo da primeira letra), medidos para aquele
+  texto. Mudou a frase, meça de novo, senão ela corta ou não chega à margem.
+- As linhas grandes existem duas vezes, computador (`.d`) e celular (`.c`), com `aria-hidden`. O texto que o
+  Google e o leitor de tela leem está no `.sr` ao lado: mude os três juntos.
+- Nas cenas, a posição da frase vem de `--x`, `--y` e `--t`, na escala de 1440 (computador) ou 1080 (celular).
 
-## Seções (ordem) e referências de animação
-Hero (vídeo de fundo, ref. Abdala Brothers) → Sobre (manifesto 2 colunas, ref. Sand) →
-Trabalhos (painéis que expandem em ciclo automático, ref. Rabbit) → Showreel → Travessia (processo) →
-Por que a cais (título outline, ref. Sand) → Direção/Ferreira → Contato (form que abre o WhatsApp, ref. Sand).
-
-## TODO — antes de publicar
-**Já feito:** logos oficiais (header = logo-site horizontal com "estúdio"; rodapé = logo-rodape empilhado; favicon), 5 capas de case reais e foto do Ferreira na seção Direção.
-
-**Falta (preencher/pedir ao Code):**
-1. **WhatsApp:** trocar `55SEUNUMERO` por `5524999813004`. 3 ocorrências (botão de contato, rodapé e o `window.open` do formulário no script).
-2. **E-mail e Instagram:** ainda não existem. Remover o botão "E-mail" da seção de contato e os links "E-mail"/"Instagram" do rodapé (deixar o WhatsApp como único canal); manter o trecho comentado pra reativar depois.
-3. **Vídeo do hero:** colocar `cais_30s.mp4` em `assets/video/` e usar como fundo do hero (autoplay, muted, loop, playsinline, object-fit cover); remover o fundo provisório `.hero-fallback` e o aviso `.media-flag`. Depois comprimir com ffmpeg (H.264, faststart, mirando 3–8 MB).
-4. **Showreel:** substituir o `.reel` placeholder por um player real (YouTube/Vimeo embed ou `<video>`); remover o `.reel-note`.
-5. **Cases — vídeos:** as capas já estão no ar (em `assets/img/case-1..5.jpg`). Falta linkar cada painel ao vídeo correspondente (YouTube/Vimeo) e revisar título/categoria. Hoje os títulos são descritivos (Manifesto; Comercial ×3; Conteúdo educacional) — trocar pelos nomes reais dos projetos se desejado.
-
-## Otimizações sugeridas (opcionais)
-- Converter as fontes para **woff2** (menor) com fonttools+brotli e atualizar os `@font-face`.
-  Os arquivos originais `.otf/.ttf` estão em `assets/fonts/` para isso.
-- Adicionar tags Open Graph / favicon variants para compartilhamento.
+## Contato
+WhatsApp `5524999813004` (rodapé, botão e script do formulário), e-mail `caisestd@gmail.com`, Instagram `@cais.tv`.
 
 ## Acessibilidade / comportamento
 - O ciclo automático dos painéis de Trabalhos roda em qualquer tela (inclusive toque); o hover assume no desktop.
-- Há fallback para os reveals (nada fica invisível se o IntersectionObserver não disparar).
-- `prefers-reduced-motion` reduz o movimento decorativo (hero), mas o ciclo de Trabalhos é navegação e segue ativo.
+- O filme e o reel tocam dentro da página, um de cada vez. Esc fecha.
+- Nada fica invisível se o IntersectionObserver não disparar, e a página se lê sem JavaScript.
+- `prefers-reduced-motion` para o mar, o grão, a abertura e o reel; o ciclo de Trabalhos é navegação e segue ativo.
