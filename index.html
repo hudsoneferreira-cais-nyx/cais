@@ -163,9 +163,9 @@ p{text-wrap:pretty}
 /* ---------------------------------------------------------------- Reel */
 .reel{background:var(--fundo);color:var(--texto);padding-top:clamp(80px,9vw,190px)}
 .reel__topo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:var(--respiro);padding:0 var(--m)}
-.reel .titulo{font-size:clamp(68px,13.4vw,268px);letter-spacing:-.05em;margin-left:-.05em;white-space:nowrap;line-height:.92}
+.reel .titulo{font-size:clamp(68px,18.4vw,368px);letter-spacing:-.05em;margin-left:-.035em;white-space:nowrap;line-height:.92}
 .reel__topo .ap{text-align:right}
-@media(max-width:700px){.reel__topo{flex-direction:column-reverse;align-items:flex-start;gap:10px}.reel__topo .ap{padding:0;text-align:left}.reel__topo br{display:none}.reel .titulo{font-size:22.6vw}}
+@media(max-width:700px){.reel__topo{flex-direction:column-reverse;align-items:flex-start;gap:10px}.reel__topo .ap{padding:0;text-align:left}.reel__topo br{display:none}.reel .titulo{font-size:34vw}}
 .reel__quadro{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
 .reel__quadro video{width:100%;height:100%;object-fit:cover}
 .reel__quadro iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -375,7 +375,7 @@ p{text-wrap:pretty}
 <!-- Reel -->
 <section class="reel" id="reel" data-tema="noite">
   <div class="reel__topo">
-    <h2 class="titulo solta sobe"><span>Reel <b>2026.</b></span></h2>
+    <h2 class="titulo solta sobe"><span><b>Reel.</b></span></h2>
     <p class="ap">uma seleção <br>de projetos</p>
   </div>
   <a class="reel__quadro" href="https://vimeo.com/1204147584" target="_blank" rel="noopener">
@@ -549,7 +549,7 @@ quadroReel.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault(); stopPlay();
   playerReel=document.createElement('div'); playerReel.className='reel__quadro';
-  playerReel.innerHTML='<iframe title="Reel 2026" src="https://player.vimeo.com/video/1204147584?autoplay=1&color=ece4d2&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  playerReel.innerHTML='<iframe title="Reel da cais" src="https://player.vimeo.com/video/1204147584?autoplay=1&color=ece4d2&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
   quadroReel.replaceWith(playerReel);
 });
 if(!calmo)new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?rv.play().catch(()=>{}):rv.pause();}),{threshold:.15}).observe(rv);
