@@ -284,6 +284,24 @@ p{text-wrap:pretty}
 @keyframes se{from{visibility:visible;transform:none}99%{visibility:visible}to{visibility:hidden;transform:translate(58px,34px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.linha,.nome{transform:none!important}}
 </style>
+
+<!-- ───────── Medição de anúncios (trocar os IDs com placeholder) ───────── -->
+<!-- Google tag: Google Ads (conversões) + GA4 (remarketing da Fase 2). ID do Ads = AW-..., ID do GA4 = G-... -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','AW-XXXXXXXXXX');   /* Google Ads — trocar */
+gtag('config','G-XXXXXXXXXX');    /* GA4 — trocar (habilita o remarketing da Fase 2) */
+</script>
+<!-- Meta Pixel (remarketing da Fase 2) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','METAPIXELID');   /* ID do pixel — trocar */
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=METAPIXELID&ev=PageView&noscript=1" alt=""></noscript>
+<!-- ─────────────────────────────────────────────────────────────────────── -->
 </head>
 <body>
 
@@ -476,6 +494,17 @@ const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelect
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#ano').textContent=new Date().getFullYear();
 setTimeout(()=>document.documentElement.classList.add('pronta'),2600);
+
+/* Conversões de anúncio: clique no WhatsApp e no e-mail. Trocar os IDs/labels com placeholder. */
+const CONV_ADS='AW-XXXXXXXXXX';        // ID de conversão do Google Ads
+const CONV_WHATS='WHATSAPP_LABEL';     // rótulo da conversão "Clique WhatsApp"
+const CONV_EMAIL='EMAIL_LABEL';        // rótulo da conversão "Clique e-mail"
+const conv=(label,metaEv)=>{
+  if(typeof gtag==='function')gtag('event','conversion',{send_to:CONV_ADS+'/'+label});
+  if(typeof fbq==='function')fbq('track',metaEv);
+};
+$$('a[href^="https://wa.me"]').forEach(a=>a.addEventListener('click',()=>conv(CONV_WHATS,'Lead')));
+$$('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>conv(CONV_EMAIL,'Lead')));
 
 /* Topo: some ao descer, volta ao subir, na cor da seção que está embaixo */
 const topo=$('#topo'), menu=$('#menu'), botao=$('#abre-menu'), temas=$$('main>section,footer');
